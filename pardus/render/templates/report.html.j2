@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="{{ report.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ report.title }}</title>
+<style>
+{{ font_css }}
+{{ pardus_css }}
+</style>
+<script>{{ d3_js }}</script>
+<script>{{ sankey_js }}</script>
+</head>
+<body>
+<div class="pardus-page">
+
+  <header class="pardus-masthead">
+    <div class="brand">PARDUS</div>
+    <h1>{{ report.title }}</h1>
+    <div class="subtitle">{{ report.subtitle }}</div>
+  </header>
+
+  <div class="pardus-kpis">
+    {% for k in report.kpis %}
+    <div class="kpi"><div class="kpi-value">{{ k.value }}</div><div class="kpi-label">{{ k.label }}</div></div>
+    {% endfor %}
+  </div>
+
+  <nav class="pardus-toc">
+    {% for ch in report.chapters %}
+    <a href="#ch-{{ ch.num }}"><span class="toc-num">{{ "%02d"|format(ch.num) }}</span>{{ ch.title }}</a>
+    {% endfor %}
+  </nav>
+
+  {% for ch in report.chapters %}
+  <section class="pardus-chapter" id="ch-{{ ch.num }}">
+    <h2><span class="ch-num">{{ "%02d"|format(ch.num) }}</span>{{ ch.title }}</h2>
+    {% if ch.body_html %}<div class="body">{{ ch.body_html }}</div>{% endif %}
+    {% for fig in ch.figures %}
+    <div id="{{ fig.id }}"></div>
+    {% endfor %}
+    {% if ch.html_extra %}{{ ch.html_extra }}{% endif %}
+  </section>
+  {% endfor %}
+
+  <footer class="pardus-footer">
+    <h3>{{ ui.data_sources }}</h3>
+    <div class="body">{{ data_sources_html }}</div>
+    <h3>{{ ui.disclaimer_title }}</h3>
+    <p class="disclaimer">{{ ui.disclaimer }}</p>
+
+    <div class="pardus-appendix">
+      <h3>{{ ui.appendix }}</h3>
+      {% if report.assumptions %}
+      <ul class="disclaimer">
+        {% for a in report.assumptions %}<li>{{ a }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+      <div class="pardus-table-scroll">
+      <table class="pardus-table">
+        <thead><tr><th>{{ ui.task }}</th><th>{{ ui.status }}</th><th>{{ ui.objective }}</th><th style="text-align:right">s</th></tr></thead>
+        <tbody>
+        {% for row in report.appendix_rows %}
+          <tr>
+            <td>{{ row.task }}</td>
+            <td class="status-{{ row.status }}">{{ row.status }}</td>
+            <td>{{ row.objective }}</td>
+            <td class="num">{{ "%.1f"|format(row.elapsed_s) }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      </div>
+    </div>
+    <p class="disclaimer" style="margin-top:24px">{{ ui.report_by }} · pardus {{ version }}</p>
+  </footer>
+
+</div>
+<script type="application/json" id="pardus-data">{{ payload_json }}</script>
+<script>{{ components_js }}</script>
+</body>
+</html>

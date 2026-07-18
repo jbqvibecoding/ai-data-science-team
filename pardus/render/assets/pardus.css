@@ -1,0 +1,167 @@
+/* Pardus report stylesheet — layout + chart chrome (tokens mirror PARDUS in JS). */
+
+:root {
+  --ink: #1A1A1A;
+  --muted: #4A4A4A;
+  --faint: #8A8A8A;
+  --paper: #FFFFFF;
+  --paper-warm: #FAFAF7;
+  --hairline: #E5E5E5;
+  --safe: #2E7D5B;
+  --watch: #C9A227;
+  --elevated: #C7611B;
+  --critical: #B0202B;
+  --accent: #2E5C8A;
+  --font-ui: 'Inter', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-num: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.pardus-page { max-width: 1080px; margin: 0 auto; padding: 48px 40px 80px; }
+
+/* ---------- masthead ---------- */
+.pardus-masthead { border-bottom: 3px solid var(--ink); padding-bottom: 24px; margin-bottom: 8px; }
+.pardus-masthead .brand {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--accent);
+}
+.pardus-masthead h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; margin: 8px 0 4px; }
+.pardus-masthead .subtitle { color: var(--muted); font-size: 13px; }
+
+.pardus-kpis { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0 8px; }
+.kpi {
+  flex: 1 1 120px; background: var(--paper-warm); border: 1px solid var(--hairline);
+  border-radius: 4px; padding: 12px 16px;
+}
+.kpi .kpi-value { font-family: var(--font-num); font-size: 22px; font-weight: 500; }
+.kpi .kpi-label { font-size: 11px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* ---------- table of contents ---------- */
+.pardus-toc { columns: 2; column-gap: 40px; margin: 24px 0 8px; font-size: 13.5px; }
+.pardus-toc a { color: var(--ink); text-decoration: none; display: block; padding: 3px 0; border-bottom: 1px dotted var(--hairline); }
+.pardus-toc a:hover { color: var(--accent); }
+.pardus-toc .toc-num { font-family: var(--font-num); color: var(--faint); margin-right: 8px; }
+
+/* ---------- chapters ---------- */
+.pardus-chapter { margin-top: 56px; }
+.pardus-chapter > h2 {
+  font-size: 24px; font-weight: 700; letter-spacing: -0.01em;
+  border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin: 0 0 16px;
+}
+.pardus-chapter > h2 .ch-num { font-family: var(--font-num); color: var(--faint); font-weight: 400; margin-right: 12px; }
+.pardus-chapter .body { max-width: 820px; }
+.pardus-chapter .body strong { font-weight: 600; }
+.pardus-chapter .body em { color: var(--muted); }
+.pardus-chapter .body code {
+  font-family: var(--font-num); font-size: 0.9em;
+  background: var(--paper-warm); padding: 1px 5px; border-radius: 3px;
+}
+
+/* ---------- chart frame (mirrors md §0.3) ---------- */
+.pardus-chart { font-family: var(--font-ui); color: var(--ink); margin: 32px 0; max-width: 100%; position: relative; }
+.pardus-chart svg { max-width: 100%; height: auto; }
+.pardus-exhibit-a {
+  padding: 24px; border: 1px solid var(--hairline); border-radius: 4px; background: var(--paper-warm);
+}
+.pardus-exhibit-badge {
+  position: absolute; top: -12px; left: 16px;
+  background: var(--critical); color: #FFF;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+  padding: 3px 10px; border-radius: 3px;
+}
+.pardus-title { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 4px; }
+.pardus-takeaway { font-size: 13px; font-style: italic; color: var(--muted); margin-bottom: 12px; max-width: 720px; }
+.pardus-source { font-size: 10px; color: var(--faint); margin-top: 8px; }
+.pardus-chart .axis text { font-family: var(--font-num); font-size: 11px; fill: var(--muted); }
+.pardus-chart .axis-label { font-family: var(--font-ui); font-size: 11px; font-weight: 500; fill: var(--ink); }
+.pardus-chart .axis path, .pardus-chart .axis line { stroke: #C8C8C8; shape-rendering: crispEdges; }
+.pardus-chart .threshold-label { font-family: var(--font-ui); font-size: 10px; font-weight: 600; fill: var(--critical); }
+.pardus-chart .legend text { font-family: var(--font-ui); font-size: 10px; fill: var(--ink); }
+.pardus-render-error { font-family: var(--font-num); font-size: 11px; color: var(--critical); }
+
+.pardus-tooltip {
+  position: absolute; pointer-events: none;
+  background: var(--ink); color: #FFF; padding: 6px 10px; border-radius: 3px;
+  font-family: var(--font-ui); font-size: 11px; line-height: 1.4;
+  opacity: 0; transition: opacity 120ms; z-index: 1000;
+}
+.pardus-tooltip .num { font-family: var(--font-num); }
+
+/* ---------- tables ---------- */
+.pardus-table-scroll { overflow-x: auto; }
+.pardus-table { width: 100%; border-collapse: collapse; font-family: var(--font-ui); font-size: 13px; }
+.pardus-table th { text-align: left; font-weight: 600; border-bottom: 2px solid var(--ink); padding: 8px 12px; }
+.pardus-table td { padding: 8px 12px; border-bottom: 1px solid #EEE; }
+.pardus-table tbody tr:nth-child(even) { background: var(--paper-warm); }
+.pardus-table td.num { font-family: var(--font-num); text-align: right; font-variant-numeric: tabular-nums; }
+.pardus-table tr.total td { font-weight: 700; border-top: 2px solid var(--ink); border-bottom: none; background: #F0EFE8 !important; }
+.pardus-table .bar-cell { position: relative; }
+.pardus-table .bar-cell .bar-bg { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(46, 92, 138, 0.12); z-index: 0; }
+.pardus-table .bar-cell .bar-val { position: relative; z-index: 1; font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+
+/* ---------- risk box (ch 1) ---------- */
+.risk-box { border: 1px solid var(--hairline); border-radius: 4px; background: var(--paper-warm); padding: 18px 20px; margin: 24px 0; }
+.risk-box-title { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.risk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.risk-cell { border-top: 4px solid var(--watch); background: var(--paper); padding: 12px 14px; border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+.risk-cell.risk-base { border-top-color: var(--safe); }
+.risk-cell.risk-risk { border-top-color: var(--elevated); }
+.risk-cell.risk-extreme { border-top-color: var(--critical); }
+.risk-tier { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.risk-name { font-weight: 600; font-size: 13.5px; margin: 6px 0 4px; }
+.risk-outcome { font-size: 12.5px; color: var(--muted); font-family: var(--font-num); }
+
+/* ---------- scenarios (ch 7) ---------- */
+.scn-wrap { margin: 24px 0; }
+.scn-block { border-left: 3px solid var(--hairline); padding: 10px 18px; margin: 14px 0; }
+.scn-block.scn-star { border-left: 4px solid var(--critical); background: var(--paper-warm); border-radius: 0 4px 4px 0; }
+.scn-name { font-weight: 700; font-size: 15px; }
+.scn-tag { font-family: var(--font-num); font-weight: 500; font-size: 13px; color: var(--accent); }
+.scn-prob { float: right; font-family: var(--font-num); font-size: 13px; color: var(--muted); }
+.scn-line { font-size: 13.5px; margin-top: 4px; }
+.scn-outcome { font-family: var(--font-num); font-size: 12.5px; color: var(--muted); }
+.scn-decision { font-weight: 600; }
+.scn-deferred { font-style: italic; color: var(--faint); margin: 18px 0 6px; }
+.scn-closing { font-size: 13px; color: var(--muted); margin-top: 12px; }
+.ribbon-title { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 20px; }
+.ribbon { display: flex; gap: 2px; margin-top: 8px; }
+.ribbon-cell { background: var(--paper-warm); border-top: 3px solid var(--accent); font-size: 11px; text-align: center; padding: 6px 4px; font-family: var(--font-num); }
+
+/* ---------- recommendations grid (ch 12) ---------- */
+.reco-grid th { vertical-align: top; }
+.reco-grid td { vertical-align: top; font-size: 12.5px; }
+
+/* ---------- footer ---------- */
+.pardus-footer { margin-top: 72px; border-top: 3px solid var(--ink); padding-top: 24px; }
+.pardus-footer h3 { font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+.pardus-footer .disclaimer { font-size: 12px; color: var(--muted); max-width: 820px; }
+.pardus-appendix { margin-top: 40px; }
+.pardus-appendix .pardus-table { font-size: 11.5px; }
+.pardus-appendix td:first-child, .pardus-appendix .pardus-table td.num { font-family: var(--font-num); }
+.status-ok { color: var(--safe); font-weight: 600; }
+.status-failed { color: var(--critical); font-weight: 600; }
+.status-skipped { color: var(--faint); }
+
+/* ---------- print ---------- */
+@media print {
+  html, body { font-size: 12px; background: #FFF; }
+  .pardus-page { max-width: none; padding: 0; }
+  .pardus-chapter { break-before: page; margin-top: 0; padding-top: 24px; }
+  .pardus-chapter:first-of-type { break-before: auto; }
+  .pardus-chart { break-inside: avoid; margin: 18px 0; }
+  .pardus-chart svg { max-height: 420px; }
+  .pardus-exhibit-a svg { max-height: 560px; }
+  .pardus-tooltip { display: none !important; }
+  .risk-grid { grid-template-columns: repeat(3, 1fr); }
+  .pardus-toc { columns: 2; }
+  a { color: inherit; text-decoration: none; }
+  .pardus-appendix .pardus-table { font-size: 9.5px; }
+}

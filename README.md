@@ -23,6 +23,20 @@ AI Data Science Team is a Python library of specialized agents for common data s
 
 [**Please ⭐ us on GitHub (it takes 2 seconds and means a lot).**](https://github.com/business-science/ai-data-science-team)
 
+## Pardus (No-Prompt Analysis Engine)
+
+This fork adds **Pardus**, a no-prompt multi-agent data-science engine: feed it
+any CSV — with zero prompt — and a swarm of parallel worker agents profiles the
+data, auto-discovers 10–100 analysis tasks, and ships a 14-chapter,
+d3.js-visualized, self-contained HTML + PDF report.
+
+```bash
+pip install -e ".[pardus]"
+pardus run data/churn_data.csv
+```
+
+Full docs: [`pardus/README.md`](pardus/README.md).
+
 ## AI Pipeline Studio (Flagship App)
 
 AI Pipeline Studio is the main example of the AI Data Science Team in action.

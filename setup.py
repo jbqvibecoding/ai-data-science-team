@@ -30,7 +30,15 @@ setup(
     extras_require={
         "machine_learning": ["h2o", "mlflow"],
         "data_science": ["pytimetk", "missingno", "sweetviz"],
+        "pardus": ["scipy>=1.11", "statsmodels>=0.14", "jinja2>=3.1", "pypdf>=4.0"],
         "all": ["h2o", "mlflow", "pytimetk", "missingno", "sweetviz"],
+    },
+    entry_points={
+        "console_scripts": ["pardus=pardus.cli:main"],
+    },
+    include_package_data=True,
+    package_data={
+        "pardus": ["render/assets/*", "render/assets/fonts/*", "render/templates/*", "references/*"],
     },
     python_requires=">=3.9",
     classifiers=[
